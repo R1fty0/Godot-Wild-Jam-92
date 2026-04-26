@@ -1,0 +1,98 @@
+[gd_scene load_steps=14 format=3 uid="uid://duerpowgql8s5"]
+
+[ext_resource type="Script" uid="uid://cw154vkvbene0" path="res://scenes/furnace/furnace.gd" id="1_e6e77"]
+[ext_resource type="Script" uid="uid://cy8kjsh82krev" path="res://scripts/components/health_component/health_component.gd" id="2_s0qeq"]
+[ext_resource type="Script" uid="uid://isv5g06bpg2k" path="res://scripts/ui/health_bar_ui_updater.gd" id="3_s0qeq"]
+[ext_resource type="PackedScene" uid="uid://cddhq4vc6lpvn" path="res://scenes/spells/furnace_heat/furnace_heat_spell.tscn" id="4_acdxv"]
+[ext_resource type="Script" uid="uid://cc4js6si8l7ly" path="res://scripts/components/interaction_component/interaction_component.gd" id="5_acdxv"]
+[ext_resource type="Material" uid="uid://bd6wf87scg2b4" path="res://resources/materials/outline_material.tres" id="6_c337u"]
+[ext_resource type="Material" uid="uid://dyq8l6rm234p1" path="res://resources/materials/selection_material.tres" id="7_epbim"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_rgxns"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w2pig"]
+size = Vector3(1.2248535, 1, 1.2245483)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ilash"]
+bg_color = Color(0, 0, 0, 0.5019608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ruhgv"]
+bg_color = Color(3.4413488e-06, 0.5739168, 0.28919333, 1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_s0qeq"]
+viewport_path = NodePath("HealthBarSubViewport")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_244ud"]
+size = Vector3(1.3337402, 0.94055176, 1.383728)
+
+[node name="Furnace" type="StaticBody3D" groups=["furnace"]]
+collision_mask = 2
+script = ExtResource("1_e6e77")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_rgxns")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009155273, 0, -0.0010681152)
+shape = SubResource("BoxShape3D_w2pig")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_s0qeq")
+metadata/_custom_type_script = "uid://cy8kjsh82krev"
+
+[node name="HealthBarUIUpdater" type="Node" parent="." node_paths=PackedStringArray("progress_bar", "health_component")]
+script = ExtResource("3_s0qeq")
+progress_bar = NodePath("../HealthBarSubViewport/ProgressBar")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://isv5g06bpg2k"
+
+[node name="HealthBarSubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(256, 256)
+render_target_update_mode = 4
+
+[node name="ProgressBar" type="ProgressBar" parent="HealthBarSubViewport"]
+custom_minimum_size = Vector2(128, 16)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -8.0
+offset_right = 64.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_ilash")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ruhgv")
+value = 100.0
+show_percentage = false
+
+[node name="HealthBarSprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6586447, 0)
+billboard = 1
+texture = SubResource("ViewportTexture_s0qeq")
+
+[node name="FurnaceHeatSpell" parent="." instance=ExtResource("4_acdxv")]
+
+[node name="InteractionComponent" type="Area3D" parent="." node_paths=PackedStringArray("mesh", "collision_body")]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("5_acdxv")
+mesh = NodePath("../MeshInstance3D")
+outline_material = ExtResource("6_c337u")
+selection_material = ExtResource("7_epbim")
+collision_body = NodePath(".")
+metadata/_custom_type_script = "uid://cc4js6si8l7ly"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionComponent"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.018421888, 0.104412615, -0.014343262)
+shape = SubResource("BoxShape3D_244ud")
+debug_color = Color(0.6392157, 0.5254902, 0.09803922, 0.9882353)
+
+[node name="EnergyDrainTimer" type="Timer" parent="."]
+
+[node name="HealthRegenTimer" type="Timer" parent="."]

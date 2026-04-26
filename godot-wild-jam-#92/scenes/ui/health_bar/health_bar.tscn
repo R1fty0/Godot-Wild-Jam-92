@@ -1,0 +1,36 @@
+[gd_scene load_steps=3 format=3 uid="uid://cgc0jlpksacky"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ilash"]
+bg_color = Color(0, 0, 0, 0.5019608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ruhgv"]
+bg_color = Color(0.9254902, 0.039215688, 0.10980392, 1)
+
+[node name="HealthBar" type="SubViewportContainer"]
+offset_right = 256.0
+offset_bottom = 256.0
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(256, 256)
+render_target_update_mode = 4
+
+[node name="ProgressBar" type="ProgressBar" parent="SubViewport"]
+custom_minimum_size = Vector2(128, 16)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -8.0
+offset_right = 64.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_ilash")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ruhgv")
+value = 100.0
+show_percentage = false

@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://3c2t01agkh0g"]
+
+[ext_resource type="Script" uid="uid://1u8uf1nysl6r" path="res://scenes/spells/damage_amp/damage_amp_spell.gd" id="1_727rs"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_p7dj5"]
+
+[node name="DamageAmp" type="Area3D" node_paths=PackedStringArray("tick_timer", "lifetime_timer", "spell_collider")]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_727rs")
+damage_multiplier = 4.0
+tick_timer = NodePath("Tick")
+lifetime_timer = NodePath("Lifetime")
+spell_collider = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://71win4q5x5e4"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_p7dj5")
+debug_color = Color(0.9764706, 0.70980394, 0, 0.9764706)
+
+[node name="Lifetime" type="Timer" parent="."]
+
+[node name="Tick" type="Timer" parent="."]

@@ -1,0 +1,96 @@
+[gd_scene load_steps=12 format=3 uid="uid://bobgnov4lbap2"]
+
+[ext_resource type="Script" uid="uid://d5yhb5mrltk2" path="res://scenes/enemy/enemy.gd" id="1_gl05p"]
+[ext_resource type="Texture2D" uid="uid://milgof0vowin" path="res://addons/kenney_prototype_textures/red/texture_04.png" id="2_13gj6"]
+[ext_resource type="Script" uid="uid://isv5g06bpg2k" path="res://scripts/ui/health_bar_ui_updater.gd" id="3_gl05p"]
+[ext_resource type="Script" uid="uid://cy8kjsh82krev" path="res://scripts/components/health_component/health_component.gd" id="3_tjssy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tjssy"]
+albedo_texture = ExtResource("2_13gj6")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_883im"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_gl05p"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_gl05p"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ilash"]
+bg_color = Color(0, 0, 0, 0.5019608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ruhgv"]
+bg_color = Color(0.9254902, 0.039215688, 0.10980392, 1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_a3pup"]
+viewport_path = NodePath("HealthBarSubViewport")
+
+[node name="Enemy" type="CharacterBody3D"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_gl05p")
+attack_cooldown = 5.0
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_tjssy")
+mesh = SubResource("CylinderMesh_883im")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 0.32830805, 0, 0, 0, 0.6067424, 0.46661747, 0.95840144, 0)
+mesh = SubResource("BoxMesh_gl05p")
+
+[node name="PhysicalCollider" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_gl05p")
+debug_color = Color(0.09541363, 0.33596888, 0.14978758, 0.41960785)
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+debug_enabled = true
+
+[node name="HealthBarUIUpdater" type="Node" parent="." node_paths=PackedStringArray("progress_bar", "health_component")]
+script = ExtResource("3_gl05p")
+progress_bar = NodePath("../HealthBarSubViewport/HealthBarProgressBar")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://isv5g06bpg2k"
+
+[node name="HealthBarSubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(256, 256)
+render_target_update_mode = 4
+
+[node name="HealthBarProgressBar" type="ProgressBar" parent="HealthBarSubViewport"]
+custom_minimum_size = Vector2(192, 24)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -8.0
+offset_right = 64.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_ilash")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ruhgv")
+value = 100.0
+
+[node name="HealthBar3DSprite" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2961683, 0)
+billboard = 1
+texture = SubResource("ViewportTexture_a3pup")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("3_tjssy")
+metadata/_custom_type_script = "uid://cy8kjsh82krev"
+
+[node name="AttackRaycast" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9399704, 1.0648835, 0)
+target_position = Vector3(1, 0, 0)
+collide_with_areas = true
+
+[node name="AttackCooldownTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="AttackDurationTimer" type="Timer" parent="."]
+one_shot = true

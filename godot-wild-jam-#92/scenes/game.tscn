@@ -1,0 +1,152 @@
+[gd_scene load_steps=16 format=3 uid="uid://bcadel8acer0a"]
+
+[ext_resource type="Texture2D" uid="uid://cqknjw1a4m0w2" path="res://addons/kenney_prototype_textures/dark/texture_05.png" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://duerpowgql8s5" path="res://scenes/furnace/furnace.tscn" id="2_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://085j1dw2q1p3" path="res://scenes/portal/portal.tscn" id="3_lnu2h"]
+[ext_resource type="Script" uid="uid://bcxwh5nxfpp4q" path="res://scripts/managers/portal_manager.gd" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://b3hgrj8u0ix1k" path="res://scenes/camera_controller/camera_controller.tscn" id="5_p57ef"]
+[ext_resource type="Script" uid="uid://dpgsyxls6atwt" path="res://scripts/ui/energy_counter_ui_updater.gd" id="6_gee14"]
+[ext_resource type="Script" uid="uid://js2j4vkn1vak" path="res://scripts/singletons/progression_manager.gd" id="6_p57ef"]
+[ext_resource type="Script" uid="uid://bgeleb386c2h1" path="res://scripts/singletons/player_progression_tracker.gd" id="7_u5sy4"]
+[ext_resource type="Script" uid="uid://d4jejnqn8t7v7" path="res://scripts/ui/action_buttons.gd" id="9_0tnpc"]
+[ext_resource type="PackedScene" uid="uid://dheawtfmrn7yp" path="res://scenes/spells/freeze/freeze_spell.tscn" id="11_kvpfn"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lbhrr"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_iywne"]
+sky_material = SubResource("ProceduralSkyMaterial_lbhrr")
+
+[sub_resource type="Environment" id="Environment_p57ef"]
+background_mode = 2
+sky = SubResource("Sky_iywne")
+tonemap_mode = 2
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_u5sy4"]
+viewport_path = NodePath("HealthBarSubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iywne"]
+albedo_texture = ExtResource("1_yqjtg")
+
+[node name="Game" type="Node3D"]
+
+[node name="Managers" type="Node" parent="."]
+
+[node name="ProgressionManager" type="Node" parent="Managers"]
+script = ExtResource("6_p57ef")
+
+[node name="PlayerProgressionTracker" type="Node" parent="Managers"]
+script = ExtResource("7_u5sy4")
+
+[node name="PortalManager" type="Node" parent="Managers" node_paths=PackedStringArray("portal1")]
+script = ExtResource("5_iywne")
+time_between_spawns = 1.0
+portal1 = NodePath("../../Portals/Portal")
+
+[node name="SpawnTimer" type="Timer" parent="Managers/PortalManager"]
+one_shot = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_p57ef")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Furnace" parent="." instance=ExtResource("2_lbhrr")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 1.766741, 0)
+
+[node name="HealthBarSprite3D" parent="Furnace" index="5"]
+texture = SubResource("ViewportTexture_u5sy4")
+
+[node name="FurnaceHeatSpell" parent="Furnace" index="6"]
+damage_per_tick = 40.0
+
+[node name="Ground" type="CSGBox3D" parent="."]
+material_override = SubResource("StandardMaterial3D_iywne")
+use_collision = true
+size = Vector3(40, 0.5, 40)
+
+[node name="Portals" type="Node" parent="."]
+
+[node name="Portal" parent="Portals" instance=ExtResource("3_lnu2h")]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 2, -19, 3.5238028, -0.015142918)
+
+[node name="CameraController" parent="." instance=ExtResource("5_p57ef")]
+zoom_enabled = true
+move_speed = 0.0
+min_angle = 20.0
+max_angle = 10.0
+
+[node name="Camera3D" parent="CameraController/CameraRotationX/CameraZoomPivot" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1.0000005, 0, 0, 0, 1.0000005, 0, -0.32597566, 11.486622)
+
+[node name="GameUI" type="CanvasLayer" parent="."]
+
+[node name="EnergyCounter" type="MarginContainer" parent="GameUI"]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+script = ExtResource("6_gee14")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GameUI/EnergyCounter"]
+layout_mode = 2
+
+[node name="EnergyHeaderLabel" type="Label" parent="GameUI/EnergyCounter/HBoxContainer"]
+layout_mode = 2
+text = "Energy: "
+
+[node name="CurrentEnergyLabel" type="Label" parent="GameUI/EnergyCounter/HBoxContainer"]
+layout_mode = 2
+text = "1000"
+
+[node name="ActionButtons" type="MarginContainer" parent="GameUI"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -245.0
+offset_top = -40.0
+offset_right = 245.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_bottom = 45
+script = ExtResource("9_0tnpc")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GameUI/ActionButtons"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/separation = 34
+
+[node name="UpgradeFurnace" type="Button" parent="GameUI/ActionButtons/HBoxContainer"]
+layout_mode = 2
+text = "UPGRADE FURNACE"
+
+[node name="CastFireSpell" type="Button" parent="GameUI/ActionButtons/HBoxContainer"]
+layout_mode = 2
+text = "FIRE SPELL"
+
+[node name="CastFreezeSpell" type="Button" parent="GameUI/ActionButtons/HBoxContainer"]
+layout_mode = 2
+text = "FREEZE SPELL"
+
+[node name="CastDamageAmpSpell" type="Button" parent="GameUI/ActionButtons/HBoxContainer"]
+layout_mode = 2
+text = "DAMAGE AMP"
+
+[node name="FreezeSpell" parent="." instance=ExtResource("11_kvpfn")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -4.3198996, 0.42823195, 0)
+spell_radius = 1.0
+
+[connection signal="timeout" from="Managers/PortalManager/SpawnTimer" to="Managers/PortalManager" method="_on_spawn_timer_timeout"]
+[connection signal="pressed" from="GameUI/ActionButtons/HBoxContainer/UpgradeFurnace" to="GameUI/ActionButtons" method="_on_upgrade_furnace_pressed"]
+[connection signal="pressed" from="GameUI/ActionButtons/HBoxContainer/CastFireSpell" to="GameUI/ActionButtons" method="_on_cast_fire_spell_pressed"]
+[connection signal="pressed" from="GameUI/ActionButtons/HBoxContainer/CastFreezeSpell" to="GameUI/ActionButtons" method="_on_cast_freeze_spell_pressed"]
+[connection signal="pressed" from="GameUI/ActionButtons/HBoxContainer/CastDamageAmpSpell" to="GameUI/ActionButtons" method="_on_cast_damage_amp_spell_pressed"]
+
+[editable path="Furnace"]
+[editable path="CameraController"]

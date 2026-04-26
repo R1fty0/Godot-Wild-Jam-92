@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://cddhq4vc6lpvn"]
+
+[ext_resource type="Script" uid="uid://xei5sptuyvyo" path="res://scenes/spells/furnace_heat/furnace_heat_spell.gd" id="1_y1jv2"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_s0qeq"]
+height = 1.0
+
+[node name="FurnaceHeatSpell" type="Area3D" node_paths=PackedStringArray("tick_timer", "lifetime_timer", "spell_collider")]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_y1jv2")
+spell_lifetime = 99999999.0
+tick_timer = NodePath("TickTimer")
+lifetime_timer = NodePath("LifetimeTimer")
+spell_collider = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://xei5sptuyvyo"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_s0qeq")
+debug_color = Color(0.73531985, 3.8432405e-05, 0.13957047, 1)
+
+[node name="TickTimer" type="Timer" parent="."]
+autostart = true
+
+[node name="LifetimeTimer" type="Timer" parent="."]

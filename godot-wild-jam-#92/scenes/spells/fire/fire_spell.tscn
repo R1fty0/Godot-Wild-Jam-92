@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://b14cwfg5kqx1m"]
+
+[ext_resource type="Script" uid="uid://dcwgnodalvqa3" path="res://scenes/spells/fire/fire_spell.gd" id="1_s01ul"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_s0qeq"]
+height = 1.0
+
+[node name="FireSpell" type="Area3D" node_paths=PackedStringArray("tick_timer", "lifetime_timer", "spell_collider")]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_s01ul")
+spell_lifetime = 5.0
+tick_timer = NodePath("TickTimer")
+lifetime_timer = NodePath("LifetimeTimer")
+spell_collider = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://xei5sptuyvyo"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_s0qeq")
+debug_color = Color(1, 0.49803922, 0.14117648, 1)
+
+[node name="TickTimer" type="Timer" parent="."]
+autostart = true
+
+[node name="LifetimeTimer" type="Timer" parent="."]

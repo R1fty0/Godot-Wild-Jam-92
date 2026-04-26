@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://bi4nw4d454n5g"]
+
+[ext_resource type="Script" uid="uid://cpx308c1n4nc1" path="res://scripts/ui/spell_radius_ui.gd" id="1_p6q3o"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t1uc1"]
+animations = [{
+"frames": [],
+"loop": false,
+"name": &"spawn_in",
+"speed": 10.0
+}]
+
+[node name="SpellRadiusUI" type="Node3D"]
+transform = Transform3D(5, 0, 0, 0, -2.1855695e-07, 5, 0, -5, -2.1855695e-07, 0, 0, 0)
+script = ExtResource("1_p6q3o")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_t1uc1")
+animation = &"spawn_in"
+frame_progress = 1.0
